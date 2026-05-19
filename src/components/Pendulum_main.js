@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from "react";
+import '../styles/pendulum.css';
 
 export default function RealisticPendulum({ 
   L = 1.5, 
@@ -111,15 +112,15 @@ export default function RealisticPendulum({
   }, []); // Пустой массив — перемонтирование по key гарантирует новый запуск
 
   return (
-    <div className="flex flex-col items-start gap-4 p-4">
+    <div className="pendulum">
       <canvas 
         ref={canvasRef} 
         className="shadow rounded-2xl block mx-auto"
         style={{ 
-          background: "#3e4b4e",
+        //   background: "#3e4b4e",
           width: "100%",
-          height: "auto",
-          aspectRatio: "1300 / 820"    // сохраняет пропорции без искажений
+          height: "100%",
+          // aspectRatio: "1300 / 820"    // сохраняет пропорции без искажений
         }} 
       />
       
