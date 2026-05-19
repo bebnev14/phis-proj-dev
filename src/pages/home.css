@@ -1,0 +1,221 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700&family=Martian+Mono:wght@300;400&display=swap');
+
+.home-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle dot-grid background */
+.home-grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #3a3a3a 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.home-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-header-line {
+  width: 520px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #888, transparent);
+}
+
+.home-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #f0f0f0;
+  margin: 0;
+}
+
+.home-subtitle {
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: #666;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Cards grid ── */
+.home-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  /* grid-template-columns: repeat(2, 1fr); */
+  gap: 16px;
+  width: 100%;
+  max-width: 860px;
+}
+
+/* ── Single card ── */
+.sim-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s, background 0.25s;
+
+  /* fade-up on load */
+  /* opacity: 0;
+  transform: translateY(18px);
+  animation: cardAppear 0.15s ease forwards; */
+}
+
+@keyframes cardAppear {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Corner accent */
+.sim-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60px; height: 60px;
+  /* background: radial-gradient(circle at top right, #ffffff0d, transparent 70%); */
+  transition: opacity 0.25s;
+}
+
+.sim-card--active {
+  border-color: #3a3a3a;
+}
+.sim-card--active:hover {
+  border-color: #888;
+  background: #161616;
+  transform: translateX(+5px);
+}
+.sim-card--active:hover::before {
+  opacity: 2;
+}
+
+
+/* ── Card internals ── */
+.sim-card__icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #bbb;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-family: 'Martian Mono', monospace;
+  transition: color 0.25s;
+}
+.sim-card--active:hover .sim-card__icon {
+  color: #fff;
+}
+
+.sim-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-card__title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: #eee;
+}
+
+.sim-card__badge {
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+  border: 1px solid #333;
+  border-radius: 99px;
+  padding: 2px 8px;
+}
+
+.sim-card__sub {
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.65rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sim-card__desc {
+  font-size: 0.82rem;
+  color: #888;
+  line-height: 1.55;
+  margin: 6px 0 0;
+  font-family: 'Martian Mono', monospace;
+  font-weight: 300;
+}
+
+.sim-card__arrow {
+  font-size: 1.1rem;
+  color: #444;
+  flex-shrink: 0;
+  align-self: center;
+  transition: color 0.2s, transform 0.2s;
+  font-family: 'Martian Mono', monospace;
+  visibility: hidden;
+}
+.sim-card--active:hover .sim-card__arrow {
+  color: #ccc;
+  visibility: visible;
+  transform: translateX(4px);
+}
+
+/* ── Footer ── */
+.home-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 56px;
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.65rem;
+  color: #444;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+  .home-header-line {
+    width: 80%;
+  }
+}

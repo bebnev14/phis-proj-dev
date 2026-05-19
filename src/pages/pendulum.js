@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import '../styles/App.css';
+import '../styles/pendulum.css';
 import PendulumSimulator from '../components/Pendulum_main';   // ← переименовал импорт, чтобы не было конфликта имён
 
 function Pendulum() {
@@ -46,6 +46,7 @@ function Pendulum() {
 
   return (
     <div className="page">
+      <div className='grid-bg' />
       <h1 className="title">Математический маятник</h1>
 
       <div className="simulator">
@@ -72,7 +73,7 @@ function Pendulum() {
                 value={LInput}
                 onChange={(e) => setLInput(e.target.value)}
                 placeholder="1.5"
-                className="w-40 text-center text-xl border-2 border-gray-300 rounded-2xl px-6 py-3 focus:border-blue-500 focus:outline-none"
+                className="control-panel input"
               />
             </div>
           </div>
@@ -86,7 +87,7 @@ function Pendulum() {
                 value={angleInput}
                 onChange={(e) => setAngleInput(e.target.value)}
                 placeholder="45"
-                className="w-40 text-center text-xl border-2 border-gray-300 rounded-2xl px-6 py-3 focus:border-blue-500 focus:outline-none"
+                className="control-panel input"
               />
             </div>
           </div>
@@ -100,14 +101,13 @@ function Pendulum() {
                 value={GInput}
                 onChange={(e) => setGInput(e.target.value)}
                 placeholder="9.81"
-                className="w-40 text-center text-xl border-2 border-gray-300 rounded-2xl px-6 py-3 focus:border-blue-500 focus:outline-none"
+                className="control-panel input"
               />
             </div>
           </div>
 
-          <button
-            onClick={handleRun}
-            className="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xl py-4 rounded-3xl transition"
+          <button onClick={handleRun}
+            className="control-panel button"
           >
             Запустить
           </button>
