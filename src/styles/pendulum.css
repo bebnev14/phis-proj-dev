@@ -5,13 +5,12 @@
 }
 
 .page {
-  padding: 30px;
+  padding: 10px;
 }
 
 .title {
   position: relative;
   margin-bottom: 20px;
-  margin-top: -20px;
   display: flex;
   font-family: 'Unbounded', sans-serif;
   letter-spacing: -0.02em;
@@ -111,3 +110,24 @@
   z-index: 0;
 }
 
+
+.back-button {
+  position: relative;
+  margin-bottom: -20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  color: #aaa;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.8rem;
+  z-index: 1;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.back-button:hover {
+  border-color: #888;
+  color: #fff;
+  background: #161616;
+}

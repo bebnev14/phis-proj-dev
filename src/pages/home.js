@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import '../styles/App.css';
-import './home.css';
+import '../styles/home.css';
 
 const simulations = [
   {

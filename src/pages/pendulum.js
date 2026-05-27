@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../styles/pendulum.css';
-import PendulumSimulator from '../components/Pendulum_main';   // ← переименовал импорт, чтобы не было конфликта имён
+import PendulumSimulator from '../components/Pendulum_main';
 
 function Pendulum() {
+  const navigate = useNavigate();
+
   // ==================== Применяемые параметры (обновляются только по кнопке) ====================
   const [settings, setSettings] = useState({
     L: 1.5,
@@ -18,35 +21,34 @@ function Pendulum() {
   const [resetKey, setResetKey] = useState(0);
 
   const handleRun = () => {
-    // Парсим (поддержка и точки, и запятой)
     let newL = parseFloat(LInput.replace(',', '.')) || settings.L;
     let newAngle = parseFloat(angleInput) || settings.initialAngleDeg;
     let newG = parseFloat(GInput.replace(',', '.')) || settings.G;
 
-    // Защита от отрицательных и нулевых значений
     if (newL <= 0) newL = settings.L;
     if (newG <= 0) newG = settings.G;
-    // if (newAngle < 0) newAngle = 0;
     if (newAngle > 179) newAngle = 179;
 
-    // Применяем новые значения
     setSettings({
       L: newL,
       initialAngleDeg: Math.round(newAngle),
       G: newG
     });
 
-    // Перезапуск симуляции (чистый старт без искажений)
     setResetKey((prev) => prev + 1);
-
-    // (По желанию можно сразу привести строку к нормальному виду)
-    // setLInput(newL.toFixed(2));
-    // setGInput(newG.toFixed(2));
   };
 
   return (
     <div className="page">
       <div className='grid-bg' />
+
+      <button
+        onClick={() => navigate('/')}
+        className="back-button"
+      >
+        ← Назад
+      </button>
+
       <h1 className="title">Математический маятник</h1>
 
       <div className="simulator">
@@ -106,9 +108,7 @@ function Pendulum() {
             </div>
           </div>
 
-          <button onClick={handleRun}
-            className="control-panel button"
-          >
+          <button onClick={handleRun} className="control-panel button">
             Запустить
           </button>
         </div>
